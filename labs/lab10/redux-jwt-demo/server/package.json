@@ -1,0 +1,15 @@
+{
+  "name": "redux-jwt-demo-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tiny Express API that issues and verifies JSON Web Tokens",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  }
+}
