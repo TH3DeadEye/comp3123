@@ -44,27 +44,4 @@ The buttons on the dashboard try the interesting cases. Bob calling `/api/admin`
 
 I kept the token in localStorage because it's easy to inspect, not because it's the safest place. Any script on the page can read it, and an httpOnly cookie would be better in a real app. The users are hard-coded and the default secret is public, so this is a demo only.
 
-## Screenshots
-
-Login page, empty store:
-![Login page](screenshots/01-login-page.png)
-
-Wrong password, `auth/login/rejected` puts the message in state:
-![Wrong password](screenshots/02-wrong-password.png)
-
-Logged in as alice, with the token, state and actions:
-![Logged in](screenshots/03-logged-in-as-alice.png)
-
-Alice's token has `role: admin`, so `/api/admin` returns 200:
-![Admin allowed](screenshots/04-admin-route-allowed.png)
-
-Bob's token has `role: user`, so the same route returns 403:
-![Forbidden](screenshots/05-admin-route-forbidden-for-bob.png)
-
-Payload edited, signature kept, so the server rejects it:
-![Tampered token](screenshots/06-tampered-token-rejected.png)
-
-After 60 seconds the token expires and the app logs out:
-![Expired token](screenshots/07-token-expired-auto-logout.png)
-
 Sources: [redux.js.org](https://redux.js.org/tutorials/index), [Redux Toolkit](https://redux-toolkit.js.org), [RFC 7519](https://datatracker.ietf.org/doc/html/rfc7519).
